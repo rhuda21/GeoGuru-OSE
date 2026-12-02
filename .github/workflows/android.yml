@@ -36,8 +36,15 @@ jobs:
 
       - name: Create Android project
         run: |
-          if [ ! -d android ]; then
+          if [ ! -f android/gradlew ]; then
+            if [ -f android/app/release-key.jks ]; then
+              mv android/app/release-key.jks "$RUNNER_TEMP/release-key.jks"
+            fi
+            rm -rf android
             npx cap add android
+            if [ -f "$RUNNER_TEMP/release-key.jks" ]; then
+              mv "$RUNNER_TEMP/release-key.jks" android/app/release-key.jks
+            fi
           fi
 
       - name: Sync web build into Android project
