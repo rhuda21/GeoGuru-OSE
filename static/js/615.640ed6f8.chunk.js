@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkgame_launcher=self.webpackChunkgame_launcher||[]).push([[615],{5615(e,n,s){s.d(n,{InAppReviewWeb:()=>t});var a=s(9344);class t extends a.E_{async requestReview(){throw this.unimplemented("Not implemented on web.")}}}}]);

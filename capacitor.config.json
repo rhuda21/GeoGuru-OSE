@@ -1,0 +1,8 @@
+{
+  "appId": "com.geoguru.app",
+  "appName": "GeoGuru",
+  "webDir": "build",
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,234 @@
+/* Global styles and animations used by the inline styles in App.jsx. Fonts come from @fontsource (see index.jsx). */
+*,
+:after,
+:before {
+  box-sizing: border-box;
+}
+#root,
+body,
+html {
+  height: 100%;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  background: #f1ede6;
+  font-family: Nunito, system-ui, sans-serif;
+  margin: 0;
+}
+body.gg-dark {
+  background: #16151d;
+}
+a {
+  color: #7c5cf0;
+}
+a:hover {
+  color: #6146c9;
+}
+input {
+  outline: none;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+.pa1:active {
+  transform: translateY(1px);
+}
+.pa2:active {
+  transform: translateY(2px);
+}
+.pa3:active {
+  box-shadow: 0 1px 0 #0000 !important;
+  box-shadow: 0 1px 0 var(--hb, #0000) !important;
+  transform: translateY(3px);
+}
+.gg-inbar {
+  transition:
+    transform 0.25s cubic-bezier(0.36, 0.66, 0.04, 1),
+    padding-bottom 0.25s cubic-bezier(0.36, 0.66, 0.04, 1);
+}
+body.gg-kb .gg-inbar {
+  padding-bottom: 12px !important;
+  transform: translateY(0);
+  transform: translateY(calc(var(--gg-kbh, 0px) * -1));
+}
+body.gg-kb .gg-inbar:after {
+  background: inherit;
+  content: "";
+  height: 2px;
+  height: calc(var(--gg-kbh, 0px) + 2px);
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 100%;
+}
+.gg-scroll {
+  scrollbar-width: none;
+}
+.gg-scroll::-webkit-scrollbar {
+  display: none;
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes conf {
+  0% {
+    opacity: 1;
+    transform: translateY(-12px) rotate(0deg);
+  }
+  to {
+    opacity: 0.15;
+    transform: translateY(640px) rotate(620deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  to {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+@keyframes floaty {
+  0%,
+  to {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes dotb {
+  0%,
+  80%,
+  to {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-7px);
+  }
+}
+@keyframes up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeout {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes sway {
+  0%,
+  to {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes flick {
+  0%,
+  to {
+    transform: scale(1) rotate(-3deg);
+  }
+  30% {
+    transform: scale(1.12) rotate(2deg);
+  }
+  60% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  80% {
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  to {
+    opacity: 0.15;
+    transform: scale(0.55) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(20deg);
+  }
+}
+@keyframes screenin {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pushin {
+  0% {
+    opacity: 0;
+    transform: translateX(46px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pushout {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(46px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :after,
+  :before {
+    animation-duration: 1ms !important;
+  }
+}

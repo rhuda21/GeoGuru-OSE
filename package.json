@@ -1,0 +1,56 @@
+{
+  "name": "geoguru",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GeoGuru game launcher (Globle, Worldle, Flagle) \u2014 reconstructed from a production bundle",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "cap:sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/in-app-review": "^7.0.0",
+    "@capacitor-firebase/analytics": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/keyboard": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0",
+    "firebase": "^11.0.0",
+    "geolib": "^3.3.4",
+    "polylabel": "^1.1.0",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "react-globe.gl": "^2.27.0",
+    "spherical-geometry-js": "^3.0.0",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "react-scripts": "5.0.1",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ],
+    "rules": {
+      "react-hooks/exhaustive-deps": "off"
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
