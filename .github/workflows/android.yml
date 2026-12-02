@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -29,18 +31,34 @@ jobs:
         env:
           CI: false
 
-      # The android/ folder is generated on the fly unless you have committed one.
       - name: Create Android project (first time only)
         run: '[ -d android ] || npx cap add android'
 
       - name: Sync web build into Android project
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Prepare signing key
+        run: |
+          mkdir -p android/app
+          # The keystore must be available in the repository.
+          test -f android/app/release-key.jks
+
+      - name: Build signed release APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/android/app/release-key.jks" \
+            -Pandroid.injected.signing.store.password="GeoGuru-Upgrade-2026!K9vR4pX2" \
+            -Pandroid.injected.signing.key.alias="geoguru" \
+            -Pandroid.injected.signing.key.password="GeoGuru-Upgrade-2026!K9vR4pX2"
+
+      - name: Verify APK signature
+        run: |
+          $ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/apksigner verify \
+            android/app/build/outputs/apk/release/app-release.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: geoguru-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: geoguru-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
